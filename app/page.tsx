@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import Navbar from "@/src/components/navbar";
 
 // --- DADOS DO TEMA ---
 const ecosystemCards = [
@@ -45,13 +46,19 @@ export default function Home() {
 
   return (
     <>
+      <Navbar />
 
       {/* 🚀 PRELOADER */}
       {showPreloader && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#F2F4F7] dark:bg-[#050505] transition-opacity duration-1000">
           <div className="flex flex-col items-center animate-blur-reveal">
-            <div className="w-20 h-20 rounded-3xl bg-gradient-to-tr from-blue-600 to-cyan-400 shadow-[0_0_40px_rgba(56,189,248,0.4)] flex items-center justify-center">
-              <span className="text-white text-4xl font-bold font-serif">N</span>
+            {/* Logo do projeto Kaxis */}
+            <div className="relative w-32 h-32 flex items-center justify-center">
+              <img
+                src="/kaxis-logo.png"
+                alt="Kaxis Logo"
+                className="w-full h-full object-contain dark:brightness-0 dark:invert"
+              />
             </div>
             <p className="text-black/50 dark:text-white/50 text-[10px] mt-6 tracking-[0.4em] uppercase font-mono">
               Web3 Cashback Protocol
@@ -87,7 +94,7 @@ export default function Home() {
             </button>
           </div>
 
-          {/* 🃏 ANIMAÇÃO DE CARTAS */}
+          {/* 🃏 ANIMAÇÃO DE CARTAS (Com brilho adicionado) */}
           <div className="flex-1 flex justify-center items-center w-full reveal-on-scroll delay-100 min-h-[400px]">
             <div className="deck-wrapper cursor-pointer">
               {[
@@ -99,18 +106,21 @@ export default function Home() {
               ].map((card) => (
                 <div
                   key={card.id}
-                  className={`playing-card card-${card.id} border border-white/40 dark:border-white/10 bg-white/60 dark:bg-zinc-900/80 backdrop-blur-xl shadow-2xl flex flex-col items-center justify-center`}
+                  className={`playing-card card-${card.id} group overflow-hidden border border-white/40 dark:border-white/10 bg-white/60 dark:bg-zinc-900/80 backdrop-blur-xl shadow-2xl flex flex-col items-center justify-center`}
                 >
+                  {/* ✨ Efeito de Brilho Holográfico (Shine) */}
+                  <div className="absolute top-0 -left-full w-1/2 h-full bg-gradient-to-r from-transparent via-white/20 dark:via-white/10 to-transparent -skew-x-20 group-hover:left-[200%] transition-all duration-1000 ease-in-out z-20 pointer-events-none"></div>
+
                   {card.id === 3 ? (
-                    <>
+                    <div className="relative z-10 flex flex-col items-center">
                       <div className="w-16 h-16 rounded-full bg-blue-500/20 flex items-center justify-center text-4xl mb-4 shadow-[0_0_20px_rgba(59,130,246,0.3)] border border-blue-400/30">{card.icon}</div>
                       <span className="font-mono text-lg font-bold tracking-widest text-black dark:text-white">{card.text}</span>
-                    </>
+                    </div>
                   ) : (
-                    <>
-                      <div className="text-3xl mb-3 opacity-60 grayscale">{card.icon}</div>
+                    <div className="relative z-10 flex flex-col items-center">
+                      <div className="text-3xl mb-3 opacity-60 grayscale group-hover:grayscale-0 transition-all">{card.icon}</div>
                       <span className="font-mono text-xs tracking-widest text-black/50 dark:text-white/50">{card.text}</span>
-                    </>
+                    </div>
                   )}
                 </div>
               ))}
@@ -119,7 +129,7 @@ export default function Home() {
         </section>
 
         {/* 2. ECOSSISTEMA */}
-        <section className="w-full max-w-7xl px-4 md:px-6 py-24 mx-auto reveal-on-scroll">
+        <section id="ecossistema" className="w-full max-w-7xl px-4 md:px-6 py-24 mx-auto reveal-on-scroll">
           <div className="max-w-4xl mx-auto mb-16 text-center">
             <span className="text-blue-600 dark:text-blue-400 text-xs md:text-sm font-mono tracking-widest uppercase mb-3 block">Infraestrutura</span>
             <h2 className="text-3xl md:text-5xl font-sans font-medium text-black dark:text-white mb-6">Ecossistema Completo.</h2>
@@ -129,7 +139,10 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {ecosystemCards.map((card) => (
-              <div key={card.id} className="group relative flex flex-col p-8 rounded-[2rem] bg-white/50 dark:bg-white/5 border border-white/60 dark:border-white/10 backdrop-blur-xl shadow-lg hover:shadow-2xl hover:bg-white/80 dark:hover:bg-white/10 hover:-translate-y-2 transition-all duration-300">
+              <div key={card.id} className="group relative flex flex-col p-8 rounded-[2rem] bg-white/50 dark:bg-white/5 border border-white/60 dark:border-white/10 backdrop-blur-xl shadow-lg hover:shadow-2xl hover:bg-white/80 dark:hover:bg-white/10 hover:-translate-y-2 transition-all duration-300 overflow-hidden">
+                {/* Shine individual nos cards de ecossistema também */}
+                <div className="absolute top-0 -left-full w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-20 group-hover:left-[200%] transition-all duration-[1.5s] ease-in-out pointer-events-none"></div>
+
                 <div className="relative w-14 h-14 rounded-2xl bg-white dark:bg-black/20 flex items-center justify-center text-2xl mb-6 border border-black/5 dark:border-white/5 shadow-sm group-hover:scale-110 transition-transform duration-300">
                   <div className="absolute inset-0 bg-blue-500/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
                   <span className="relative z-10">{card.icon}</span>
@@ -166,7 +179,7 @@ export default function Home() {
 
                   <div className="flex justify-between items-start z-30">
                     <span className={`font-mono text-xs tracking-widest font-bold ${tier.isSpecial ? 'text-zinc-400' : 'text-black/50 dark:text-white/50'}`}>
-                      NEXUS #{tier.id}
+                      KAxis #{tier.id}
                     </span>
                     <div className="w-8 h-8 rounded-full border border-white/40 flex items-center justify-center">
                       <div className="w-3 h-3 bg-white rounded-full animate-pulse"></div>
@@ -222,14 +235,14 @@ export default function Home() {
 
       {/* FOOTER */}
       <footer className="w-full border-t border-black/5 dark:border-white/10 py-16 px-6 flex flex-col items-center bg-[#F2F4F7] dark:bg-[#050505]">
-        <span className="font-bold font-serif tracking-[0.2em] text-2xl text-black dark:text-white mb-6">NEXUS</span>
+        <span className="font-bold font-serif tracking-[0.2em] text-2xl text-black dark:text-white mb-6">KAXIS</span>
         <div className="flex gap-8 mb-8 text-xs font-mono uppercase tracking-widest text-black/50 dark:text-white/40">
           <a href="#" className="hover:text-blue-500 transition-colors">Whitepaper</a>
           <a href="#" className="hover:text-blue-500 transition-colors">Twitter</a>
           <a href="#" className="hover:text-blue-500 transition-colors">Discord</a>
         </div>
         <p className="text-[10px] text-black/30 dark:text-white/20 text-center font-mono uppercase">
-          © {new Date().getFullYear()} Nexus Protocol.
+          © {new Date().getFullYear()} Kaxis Protocol.
         </p>
       </footer>
     </>

@@ -70,7 +70,7 @@ export default function Navbar() {
                 {/* 🔹 LOGO TEXTUAL WEB3 */}
                 <Link href="/" onClick={(e) => handleLinkClick(e, "home")} className="mr-2 transition-transform hover:scale-105">
                     <span className="font-serif font-bold text-xl tracking-[0.2em] text-black dark:text-white">
-                        NEXUS
+                        
                     </span>
                 </Link>
 
